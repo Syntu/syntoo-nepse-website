@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ne">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1220"><meta name="description" content="NEPSE market intelligence and portfolio management">
+<title>Syntoo NEPSE | Market Intelligence</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="#"><span class="logo">S</span><span>Syntoo <b>NEPSE</b><small>MARKET INTELLIGENCE</small></span></a><div><span id="apiStatus">● API जाँच हुँदैछ</span> <button id="refresh">↻ Refresh</button></div></header>
+<div class="layout"><aside class="sidebar"><small>WORKSPACE</small>
+<button class="nav active" data-page="overview">▦ Market Overview</button><button class="nav" data-page="stocks">⌕ Stocks & Sectors</button><button class="nav" data-page="screener">◈ Stock Screener</button><button class="nav" data-page="portfolio">▤ Portfolio Management</button><button class="nav" data-page="watchlist">☆ Watchlist</button><button class="nav" data-page="notices">▣ IPO & Notices</button>
+<p class="side-note">Data integrity first<br><small>Missing data is never fabricated.</small></p></aside>
+<main>
+<section id="overview" class="page active"><div class="heading"><div><small>NEPAL STOCK EXCHANGE</small><h1>Market Overview</h1><p>बजारको अवस्था, कारोबार र मुख्य गतिविधि एकै ठाउँमा।</p></div><span id="updated">अपडेट: —</span></div>
+<div class="stats" id="marketStats"><article><label>NEPSE Index</label><strong>—</strong><small>API data पर्खँदै</small></article><article><label>Change</label><strong>—</strong><small>Unavailable</small></article><article><label>Total Turnover</label><strong>—</strong><small>Unavailable</small></article><article><label>Total Volume</label><strong>—</strong><small>Unavailable</small></article></div>
+<div class="columns"><article class="panel"><h2>Market Movers</h2><div class="twocol"><div><h3 class="up">Top Gainers</h3><div id="gainers" class="empty">डाटा पर्खँदैछ।</div></div><div><h3 class="down">Top Losers</h3><div id="losers" class="empty">डाटा पर्खँदैछ।</div></div></div></article><article class="panel"><h2>NEPSE Sectors</h2><div id="sectors" class="sector-grid"></div></article></div>
+<article class="panel"><h2>Data integrity</h2><div class="integrity"><div><b>Raw</b><p>स्रोतबाट आएको मूल तथ्याङ्क</p></div><div><b>Verified</b><p>दोस्रो स्रोतबाट जाँचिएको</p></div><div><b>Calculated</b><p>उपलब्ध इतिहासबाट गणना</p></div><div><b>Unavailable</b><p>स्रोतमा नपाइएको; अनुमान गरिँदैन</p></div></div></article></section>
+<section id="stocks" class="page"><div class="heading"><div><small>EQUITY RESEARCH</small><h1>Stocks & Sectors</h1><p>Symbol वा कम्पनी खोज्नुहोस्।</p></div></div><article class="panel"><div class="toolbar"><input id="symbol" placeholder="जस्तै NABIL"><button id="searchStock">Search</button></div><div id="stockResult" class="empty">Stock symbol लेखेर खोज्नुहोस्।</div></article></section>
+<section id="screener" class="page"><div class="heading"><div><small>DISCOVERY</small><h1>Stock Screener</h1><p>Technical तथा fundamental screening</p></div></div><article class="panel"><h2>Screening indicators</h2><p>RSI, MACD, EMA/SMA, Bollinger Bands, Supertrend, EPS, P/E, BVPS, ROE र अन्य उपलब्ध सूचकहरूमा आधारित filter क्रमशः जोडिनेछ।</p><p class="notice">API मा उपलब्ध नभएको metric लाई Unavailable देखाइनेछ। अनुमानित value राखिने छैन।</p></article></section>
+<section id="portfolio" class="page"><div class="heading"><div><small>PRIVATE WORKSPACE</small><h1>Portfolio Management</h1><p>CSV browser मै process हुन्छ; holdings बाहिर पठाइँदैन।</p></div><span class="pill">LOCAL ONLY</span></div>
+<p class="notice warn"><b>MeroShare सुरक्षा:</b> यहाँ MeroShare password वा OTP मागिँदैन। आधिकारिक सुरक्षित API उपलब्ध नभएसम्म login scraping गरिने छैन। Export गरिएको statement/transaction CSV import गर्नुहोस्।</p>
+<article class="panel"><div class="panel-head"><div><h2>Import portfolio CSV</h2><p>Columns: Symbol, Quantity, WACC, LTP (optional)</p></div><button id="template" class="ghost">Download template</button></div><label class="upload"><input type="file" id="csv" accept=".csv,text/csv"><b>＋ CSV फाइल छान्नुहोस्</b><small>फाइल यस browser भित्रै पढिन्छ।</small></label><p id="importMessage" class="muted">अहिलेसम्म portfolio import गरिएको छैन।</p></article>
+<div class="stats" id="portfolioStats"><article><label>Holdings</label><strong>—</strong></article><article><label>Invested Value</label><strong>—</strong></article><article><label>Market Value</label><strong>—</strong></article><article><label>Unrealized P/L</label><strong>—</strong></article></div>
+<article class="panel"><h2>Holdings</h2><div id="holdings" class="empty">CSV import गरेपछि holdings यहाँ देखिन्छ।</div></article></section>
+<section id="watchlist" class="page"><div class="heading"><div><small>TRACKING</small><h1>Watchlist</h1><p>निगरानी गर्नुपर्ने stock हरू।</p></div></div><article class="panel"><div class="toolbar"><input id="watchSymbol" placeholder="जस्तै NABIL"><button id="addWatch">Add stock</button></div><div id="watchItems"></div></article></section>
+<section id="notices" class="page"><div class="heading"><div><small>CORPORATE ACTIONS</small><h1>IPO & Notices</h1><p>IPO, dividend, right share र announcements।</p></div></div><article class="panel"><div id="noticeList" class="empty">Notice API बाट डाटा पर्खँदैछ।</div></article></section>
+<footer>© <span id="year"></span> Syntoo NEPSE · Educational use only; not investment advice.</footer>
+</main></div><script src="app.js"></script>
+</body></html>
