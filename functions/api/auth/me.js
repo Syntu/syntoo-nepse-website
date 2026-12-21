@@ -1,0 +1,2 @@
+import {requireUser} from "../../_auth.js";
+export async function onRequestGet({request,env}){const user=await requireUser(request,env);return Response.json({authenticated:!!user,user:user?{email:user.email,name:user.name,picture:user.picture}:null},{headers:{"cache-control":"no-store"}})}
