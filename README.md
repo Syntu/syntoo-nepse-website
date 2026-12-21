@@ -23,3 +23,7 @@ Connect this repository to the existing Pages project. Build command: blank. Bui
 - Technical indicators require validated historical OHLCV coverage before RSI, MACD, EMA/SMA, Bollinger Bands and Supertrend are published.
 - Fundamental metrics, sector classifications, and IPO notices will be added only with source-level validation.
 - This site is educational information, not investment advice.
+
+
+## Deployment note
+GitHub push deployments are enabled for all repository paths so changes under `functions/` trigger Pages Functions deployments.
