@@ -6,7 +6,7 @@ Free-first NEPSE market intelligence and portfolio workspace.
 - This repository owns the website frontend and its own Cloudflare Pages Functions API.
 - API routes are same-origin: `/api/dashboard`, `/api/search?q=NABIL`, `/api/stock?symbol=NABIL`, `/api/corporate?symbol=NABIL`, `/api/brokers?symbol=NABIL&date=YYYY-MM-DD`, and `/api/notices`.
 - The website does **not** call, share a Worker with, or depend on the separate Telegram bot repository.
-- Public market data currently comes from the YONEPSE public static dataset. It is unofficial; freshness, completeness and availability are not guaranteed. Source timestamps and unavailable fields are exposed rather than fabricated.
+- Market overview first attempts the user-provided NepseMan REST API and falls back to the YONEPSE public static dataset when unavailable. Both are unofficial interfaces/mirrors; freshness, completeness and availability are not guaranteed. Stock financial reports and corporate actions currently continue to use the YONEPSE public dataset. Source timestamps and unavailable fields are exposed rather than fabricated.
 
 ## Portfolio CSV format
 ```csv
@@ -29,3 +29,15 @@ Connect this repository to the existing Pages project. Build command: blank. Bui
 
 ## Deployment note
 GitHub push deployments are enabled for all repository paths so changes under `functions/` trigger Pages Functions deployments.
+
+## Google sign-in and user data
+- Google Identity Services is integrated through `/api/auth/google`; the server verifies the Google ID token audience and verified email, then issues an HttpOnly, Secure, SameSite=Lax session cookie.
+- A Cloudflare D1 database is bound as `USER_DATA` for Google user profiles, watchlists and price alerts.
+- Set the Pages project environment variable `GOOGLE_CLIENT_ID` (plain text) before Google sign-in can work. The authorized JavaScript origin in Google Cloud Console must include `https://syntoo-nepse-website.pages.dev`.
+- Session signing uses the Cloudflare secret `SESSION_SECRET`; do not expose it to the browser.
+- Price alerts are evaluated by the browser while the website is open (60-second polling). They are not yet background push alerts when the browser is closed.
+
+## Market data adapter
+- The dashboard tries `https://nepseman-api-production.up.railway.app/api/v1` for market status, summary, NEPSE index, gainers/losers and sub-indices.
+- If the hosted service is unavailable or blocks Cloudflare egress, the dashboard falls back to YONEPSE static datasets.
+- NepseMan, nepsepy and NepseUnofficialApi are unofficial projects and may be affected by NEPSE changes, rate limits or geographic restrictions. No login credentials or OTP are used.
