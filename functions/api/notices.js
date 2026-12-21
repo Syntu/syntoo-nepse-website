@@ -1,13 +1,2 @@
-const URL = "https://raw.githubusercontent.com/Shubhamnpk/yonepse/main/data/notify/notices.json";
-export async function onRequestGet() {
-  const headers = { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=120, s-maxage=300" };
-  try {
-    const response = await fetch(URL, { headers: { accept: "application/json" } });
-    if (!response.ok) throw new Error("Source HTTP " + response.status);
-    const data = await response.json();
-    const notices = Object.entries(data || {}).flatMap(([group, rows]) => Array.isArray(rows) ? rows.map(x => ({ ...x, group })) : []);
-    return new Response(JSON.stringify({ status: "ok", source: "YONEPSE public static dataset (unofficial)", fetchedAt: new Date().toISOString(), notices }), { headers });
-  } catch (error) {
-    return new Response(JSON.stringify({ status: "unavailable", source: "YONEPSE public static dataset", error: String(error.message || error), notices: [] }), { status: 503, headers });
-  }
-}
+import {json} from "../_lib.js";
+export async function onRequestGet(){const paths=["/notify/notices.json","/notify/disclosures.json","/notify/exchange_messages.json","/ipo/upcoming.json"];const r=await Promise.allSettled(paths.map(p=>json(p,120)));const groups=r.map((x,i)=>({name:["NEPSE Notices","Company Disclosures","Exchange Messages","IPO Calendar"][i],rows:x.status==="fulfilled"?x.value:[]}));const flatten=(name,data)=>Array.isArray(data)?data.map(x=>({...x,category:name})):Array.isArray(data?.records)?data.records.map(x=>({...x,category:name})):Object.entries(data||{}).flatMap(([k,v])=>Array.isArray(v)?v.map(x=>({...x,category:name,group:k})):[]);const notices=groups.flatMap(g=>flatten(g.name,g.rows)).sort((a,b)=>String(b.publishedAt||b.date||b.announce||"").localeCompare(String(a.publishedAt||a.date||a.announce||"")));return Response.json({status:r.every(x=>x.status==="rejected")?"unavailable":r.some(x=>x.status==="rejected")?"partial":"ok",source:"NEPSE-origin notices, disclosures and IPO datasets mirrored by YONEPSE",fetchedAt:new Date().toISOString(),unavailable:paths.filter((p,i)=>r[i].status==="rejected"),notices},{headers:{"cache-control":"public, max-age=60"}})}
